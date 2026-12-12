@@ -6,7 +6,7 @@ INSERT INTO authors (name, email, bio) VALUES
     ('Camila Montoya', 'camila.montoya@correo.com', 'Ingeniera de datos enfocada en modelado relacional, optimización de consultas SQL y analítica aplicada.');
 
 
- INSERT INTO post (author_id, title, content, published) VALUES
+ INSERT INTO posts (author_id, title, content, published) VALUES
     (1, 'Primeros pasos con pools de conexión en PostgreSQL', 'Aprende cómo reutilizar conexiones de forma segura y eficiente en aplicaciones backend con Node.js.', TRUE),
     (2, 'Guía práctica para diseñar APIs REST limpias', 'Buenas prácticas de rutas, códigos de estado HTTP y validación de datos para servicios web escalables.', TRUE),
     (3, 'Introducción a arquitecturas orientadas a eventos', 'Cuándo conviene desacoplar procesos mediante eventos y qué trade-offs considerar en sistemas distribuidos.', FALSE),

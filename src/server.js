@@ -1,6 +1,6 @@
 import 'dotenv/config'
 import app from '../app.js'
-import pool from './config/conectionDB.js'
+import pool from './db/conectionDB.js'
 
 
 const PORT = process.env.PORT
