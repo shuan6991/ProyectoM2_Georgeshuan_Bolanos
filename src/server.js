@@ -1,6 +1,6 @@
 import 'dotenv/config'
-import app from '../app'
-import pool from './config/conectionDB'
+import app from '../app.js'
+import pool from './config/conectionDB.js'
 
 
 const PORT = process.env.PORT
@@ -22,3 +22,5 @@ const conection = async()=>{
 
    
 }
+
+conection()
