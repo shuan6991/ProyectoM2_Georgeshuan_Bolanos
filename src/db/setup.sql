@@ -18,4 +18,4 @@ CREATE TABLE posts (
     content TEXT,
     published BOOLEAN DEFAULT FALSE,
     FOREIGN KEY (author_id) REFERENCES authors(id) ON DELETE CASCADE
-)
+);

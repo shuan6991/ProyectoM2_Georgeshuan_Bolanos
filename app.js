@@ -10,5 +10,12 @@ app.get('/', (req, res)=>{
     })
 })
 
+app.use('/', (err, req, res, next)=>{
+    res.status(500).json({
+        success: false,
+        message: 'Ocurrio un error '
+    })
+})
+
 
 export default app
