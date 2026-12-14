@@ -1,10 +1,10 @@
 import { Router } from "express";
-import { getAllAuthors } from "../controllers/authorsController.js";
+import { getAllAuthors, getAuthorByID } from "../controllers/authorsController.js";
 
 const authorsRouter = Router()
 
 authorsRouter.get('/authors', getAllAuthors)
-
+authorsRouter.get('/:id', getAuthorByID)
 
 
 export default authorsRouter
