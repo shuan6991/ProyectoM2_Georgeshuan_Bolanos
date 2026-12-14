@@ -4,7 +4,7 @@ import { getAllAuthors, getAuthorByID } from "../controllers/authorsController.j
 const authorsRouter = Router()
 
 authorsRouter.get('/authors', getAllAuthors)
-authorsRouter.get('/:id', getAuthorByID)
+authorsRouter.get('/authors/:id', getAuthorByID)
 
 
 export default authorsRouter

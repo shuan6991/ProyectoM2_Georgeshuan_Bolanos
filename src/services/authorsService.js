@@ -1,6 +1,6 @@
 import {
     getAllAuthors as getAuthors,
-    getAuthorByID, authorID
+    getAuthorByID as authorID
 } from "../models/authorsModel.js";
 
 
