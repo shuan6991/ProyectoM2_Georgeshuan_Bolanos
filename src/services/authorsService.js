@@ -1,5 +1,6 @@
 import {
-    getAllAuthors as getAuthors
+    getAllAuthors as getAuthors,
+    getAuthorByID, authorID
 } from "../models/authorsModel.js";
 
 
@@ -13,4 +14,18 @@ export const getAllAuthors = async()=>{
     }
 
     return result
+}
+
+export const getAuthorByID = async(id)=>{
+    const result = await authorID(id)
+
+    if(!result){
+        const error = new Error(`No se encontro el autor con el id ${id}`)
+        error.status = 404
+        throw error
+    }
+
+
+    return result
+
 }
