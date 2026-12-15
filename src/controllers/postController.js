@@ -40,15 +40,17 @@ export const getPostByID = async (req, res, next) => {
 export const updatePostByID = async (req, res, next) => {
     try {
         const { id } = req.params
-        const { authorID, title, content, published } = req.body
+        const { author_id, title, content, published } = req.body
 
-        if (!name || !email) {
+        console.log(author_id, title, content, published)
+
+        if (!author_id || !title || !content || !published) {
             const error = new Error('Todos los campos son obligatorios')
             error.status = 400
             throw error
         }
 
-        const result = await updatePots({ id, authorID, title, content, published })
+        const result = await updatePots({ id, author_id, title, content, published })
 
         res.status(201).json({
             success: 'ok',
@@ -63,15 +65,15 @@ export const updatePostByID = async (req, res, next) => {
 export const createNewPost = async (req, res, next) => {
 
     try {
-        const {authorID, title, content, published } = req.body
+        const {author_id, title, content, published } = req.body
 
-        if (!name || !email) {
+        if (!author_id || !title || !content || !published) {
             const error = new Error('Todos los campos son obligatorios')
             error.status = 400
             throw error
         }
 
-        const result = await createPost({authorID, title, content, published })
+        const result = await createPost({author_id, title, content, published })
 
         res.status(201).json({
             success: 'ok',

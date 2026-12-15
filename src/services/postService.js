@@ -34,9 +34,9 @@ export const getPostByID = async (id) => {
 }
 
 
-export const updatePostByID = async ({id, authorID, title, content, published}) => {
+export const updatePostByID = async ({id, author_id, title, content, published}) => {
 
-    const result = await updatePots({id, authorID, title, content, published})
+    const result = await updatePots({id, author_id, title, content, published})
 
     if (!result) {
         const error = new Error(`No se encontro el post con el id ${id} para actualizar`)
@@ -48,9 +48,9 @@ export const updatePostByID = async ({id, authorID, title, content, published}) 
     return result
 }
 
-export const createNewPost = async ({authorID, title, content, published}) => {
+export const createNewPost = async ({author_id, title, content, published}) => {
 
-    const result = await createPost({authorID, title, content, published})
+    const result = await createPost({author_id, title, content, published})
 
     if (!result) {
         const error = new Error(`Ocurrio un error al momento de crear el post`)
