@@ -16,7 +16,7 @@ export const updateAuthorByID = async({id, name, email, bio})=>{
 }
 
 export const createNewAuthor = async({name, email, bio})=>{
-    const result = await pool.query('INSERT INTO authors (name, emil, bio) VALUES($1, $2, $3) RETURNING *', [name, email, bio])
+    const result = await pool.query('INSERT INTO authors (name, email, bio) VALUES($1, $2, $3) RETURNING *', [name, email, bio])
     return result.rows[0];
 }
 
