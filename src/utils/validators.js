@@ -32,33 +32,28 @@ export function validarNombre(name) {
 
 export function validarAuthorID(author_id) {
     if (!author_id) {
-        return 'El nombre es requrido'
+        return 'El id del autor es requrido'
     }
 
-    if (typeof author_id != "Number") {
-        return "El nombre debe de ser un texto"
+    if (typeof author_id != "number" || isNaN(author_id)) {
+        return "El id del autor debe de ser un numero"
     }
 
-    if (author_id.trim().length == 0) {
-        return 'El nombre no puede estar vacio'
-    }
-
-
-    return null
+     return null
 }
 
 
 export function validarTitle(title) {
     if (!title) {
-        return 'El nombre es requrido'
+        return 'El titulo es requrido'
     }
 
     if (typeof title != "String") {
-        return "El nombre debe de ser un texto"
+        return "El titulo debe de ser un texto"
     }
 
     if (title.trim().length == 0) {
-        return 'El nombre no puede estar vacio'
+        return 'El el titulo no puede estar vacio'
     }
 
 
