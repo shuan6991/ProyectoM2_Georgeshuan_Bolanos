@@ -2,7 +2,8 @@ import {
     getAllAuthors as getAuthors,
     getAuthorByID as authorID,
     updateAuthorByID as updateAuthor,
-    deleteAuthorByID as deleteAuthor
+    deleteAuthorByID as deleteAuthor,
+    createNewAuthor as createAuthor
 } from "../models/authorsModel.js";
 
 
@@ -33,7 +34,7 @@ export const getAuthorByID = async (id) => {
 }
 
 
-export const updateAuthor = async ({ id, name, email, bio }) => {
+export const updateAuthorByID = async ({ id, name, email, bio }) => {
 
     const result = await updateAuthor({ id, name, email, bio })
 
@@ -49,7 +50,7 @@ export const updateAuthor = async ({ id, name, email, bio }) => {
 
 export const createNewAuthor = async ({ name, email, bio }) => {
 
-    const result = await authorID({ name, email, bio })
+    const result = await createAuthor({ name, email, bio })
 
     if (!result) {
         const error = new Error(`Ocurrio un error al momento de crear el autor`)
