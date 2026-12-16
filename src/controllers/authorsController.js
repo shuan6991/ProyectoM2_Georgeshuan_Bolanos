@@ -6,6 +6,8 @@ import {
     deleteAuthorByID as deleteAuthor
 } from "../services/authorsService.js";
 
+import { validaEmail, validarAuthorID, validarNombre } from "../utils/validators.js";
+
 
 export const getAllAuthors = async (req, res, next) => {
     try {
@@ -25,6 +27,14 @@ export const getAuthorByID = async (req, res, next) => {
     try {
         const { id } = req.params
 
+        const errorId = validarAuthorID(id)
+
+        if (errorId) {
+            const error = new Error(errorId)
+            error.status = 400
+            throw error
+        }
+
         const result = await authorID(id)
 
         res.status(200).json({
@@ -42,11 +52,29 @@ export const updateAuthorByID = async (req, res, next) => {
         const { id } = req.params
         const { name, email, bio } = req.body
 
-        if (!name || !email) {
-            const error = new Error('Todos los campos son obligatorios')
+
+        const errorId = validarAuthorID(id)
+        const errorName = validarNombre(name)
+        const errorEmail = validaEmail(email)
+
+        if (errorId) {
+            const error = new Error(errorId)
             error.status = 400
             throw error
         }
+
+        if (errorName) {
+            const error = new Error(errorName)
+            error.status = 400
+            throw error
+        }
+
+        if (errorEmail) {
+            const error = new Error(errorEmail)
+            error.status = 400
+            throw error
+        }
+
 
         const result = await updateAuthor({ id, name, email, bio })
 
@@ -65,8 +93,17 @@ export const createNewAuthor = async (req, res, next) => {
     try {
         const { name, email, bio } = req.body
 
-        if (!name || !email) {
-            const error = new Error('Todos los campos son obligatorios')
+        const errorName = validarNombre(name)
+        const errorEmail = validaEmail(email)
+
+        if (errorName) {
+            const error = new Error(errorName)
+            error.status = 400
+            throw error
+        }
+
+        if (errorEmail) {
+            const error = new Error(errorEmail)
             error.status = 400
             throw error
         }
@@ -86,6 +123,14 @@ export const createNewAuthor = async (req, res, next) => {
 export const deleteAuthorByID = async (req, res, next) => {
     try {
         const { id } = req.params
+
+        const errorId = validarAuthorID(id)
+
+        if (errorId) {
+            const error = new Error(errorId)
+            error.status = 400
+            throw error
+        }
 
         const result = await deleteAuthor(id)
 
