@@ -15,15 +15,16 @@ describe('GET /authors/:id', () => {
         const response = await request(app).get("/authors/1")
 
         expect(response.statusCode).toBe(200)
-        expect(response.body).toHaveProperty("id", 1)
-        expect(response.body).toHaveProperty("name")
-        expect(response.body).toHaveProperty("email")
+        expect(response.body.data).toHaveProperty("id", 1)
+        expect(response.body.data).toHaveProperty("name")
+        expect(response.body.data).toHaveProperty("email")
     })
 
     test('devuelve 404 de usuario inexistente', async () => {
         const response = await request(app).get("/authors/999")
 
         expect(response.statusCode).toBe(404)
-        expect(response.body).toHaveProperty("error");
+        expect(response.body).toHaveProperty("message")
+        expect(response.body.message).toContain("No se encontro el autor")
     })
 })

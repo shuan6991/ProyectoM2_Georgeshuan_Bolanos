@@ -25,9 +25,10 @@ export const getAllAuthors = async (req, res, next) => {
 
 export const getAuthorByID = async (req, res, next) => {
     try {
-        const { id } = Number(req.params)
+        const { id } = req.params
+        const authorId = Number(id)
 
-        const errorId = validarAuthorID(id)
+        const errorId = validarAuthorID(authorId)
 
         if (errorId) {
             const error = new Error(errorId)
@@ -35,7 +36,7 @@ export const getAuthorByID = async (req, res, next) => {
             throw error
         }
 
-        
+
 
         const result = await authorID(id)
 
@@ -44,7 +45,7 @@ export const getAuthorByID = async (req, res, next) => {
             data: result
         })
 
-    } catch (error) {        
+    } catch (error) {
         next(error)
     }
 }
