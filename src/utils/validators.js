@@ -13,6 +13,8 @@ export function validaEmail(email) {
 }
 
 
+
+
 export function validarNombre(name) {
     if (!name) {
         return 'El nombre es requerido'
@@ -42,6 +44,42 @@ export function validarAuthorID(author_id) {
     return null
 }
 
+export function validarPostID(id) {
+    if (!id) {
+        return 'El id del post es requerido'
+    }
+
+    if (typeof id != "number" || isNaN(id)) {
+        return "El id del post debe de ser un numero"
+    }
+
+    return null
+}
+
+
+export const validarContent = (content) => {
+    if (!content) {
+        return 'El contenido es requerido'
+    }
+
+    if (typeof content != "string") {
+        return "El contenido debe de ser un texto"
+    }
+
+    if (content.trim().length == 0) {
+        return 'El contenido no puede estar vacio'
+    }
+
+    return null
+}
+
+export const validarPublished = (published) => {
+    if (typeof published != "boolean") {
+        return "El campo publicado debe de ser un booleano"
+    }
+
+    return null
+}
 
 export function validarTitle(title) {
     if (!title) {

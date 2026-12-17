@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { validaEmail, validarAuthorID, validarNombre, validarTitle } from "../src/utils/validators.js";
+import { validaEmail, validarAuthorID, validarNombre, validarTitle, validarPostID } from "../src/utils/validators.js";
 
 
 describe("ValidarEmail", ()=> {
@@ -54,6 +54,22 @@ describe("validar author id", ()=>{
 })
 
 
+describe("validar post id", ()=>{
+
+    test("id del post valido", ()=> {
+        expect(validarPostID(1)).toBe(null)
+    })
+
+    test("rechazar id vacio", ()=> {
+        expect(validarPostID('')).toContain('requerido')
+    })
+    
+    test('rechazar id si es texto', ()=> {
+        expect(validarPostID('es un texto')).toContain('numero')
+    })
+  
+})
+
 describe("validar el titulo", ()=>{
 
     test("id del autor valido", ()=> {
@@ -68,4 +84,31 @@ describe("validar el titulo", ()=>{
         expect(validarTitle(123)).toContain('texto')
     })
   
+})
+
+
+describe("validar el contenido", ()=>{
+
+    test("contenido valido", ()=> {
+        expect(validarContent('Las noches frias en san andres son hermosas')).toBe(null)
+    })
+
+    test("rechazar contenido vacio", ()=> {
+        expect(validarContent('')).toContain('requerido')
+    })
+
+    test("rechazar contenido si no es texto", ()=> {
+        expect(validarContent(123)).toContain('texto')
+    })
+})
+
+describe("validar el campo publicado", ()=>{
+
+    test("campo publicado valido", ()=> {
+        expect(validarPublished(true)).toBe(null)
+    })
+
+    test("rechazar campo publicado si no es booleano", ()=> {
+        expect(validarPublished('no es un booleano')).toContain('booleano')
+    })
 })

@@ -6,6 +6,7 @@ import {
     createNewPost as createPost
 } from "../services/postService.js";
 
+import { validaPostID } from "../utils/validators.js";
 
 export const getAllpost = async (req, res, next) => {
     try {
@@ -24,6 +25,16 @@ export const getAllpost = async (req, res, next) => {
 export const getPostByID = async (req, res, next) => {
     try {
         const { id } = req.params
+        const postId = Number(id)
+
+
+        const errorId = validaPostID(postId)
+
+        if (errorId) {
+            const error = new Error(errorId)
+            error.status = 400
+            throw error
+        }
 
         const result = await postID(id)
 
@@ -42,10 +53,41 @@ export const updatePostByID = async (req, res, next) => {
         const { id } = req.params
         const { author_id, title, content, published } = req.body
 
-        console.log(author_id, title, content, published)
+        const postId = Number(id)
+        const authorId = Number(author_id)
 
-        if (!author_id || !title || !content || !published) {
-            const error = new Error('Todos los campos son obligatorios')
+        const errorId = validaPostID(postId)
+        const errorAuthorId = validarAuthorID(authorId)
+        const errorTitle = validarTitle(title)
+        const errorContent = validarContent(content)
+        const errorPublished = validarPublished(published)
+
+        if (errorId) {
+            const error = new Error(errorId)
+            error.status = 400
+            throw error
+        }
+
+        if (errorAuthorId) {
+            const error = new Error(errorAuthorId)
+            error.status = 400
+            throw error
+        }
+
+        if (errorTitle) {
+            const error = new Error(errorTitle)
+            error.status = 400
+            throw error
+        }
+
+        if (errorContent) {
+            const error = new Error(errorContent)
+            error.status = 400
+            throw error
+        }
+
+        if (errorPublished) {
+            const error = new Error(errorPublished)
             error.status = 400
             throw error
         }
@@ -65,15 +107,47 @@ export const updatePostByID = async (req, res, next) => {
 export const createNewPost = async (req, res, next) => {
 
     try {
-        const {author_id, title, content, published } = req.body
+        const { author_id, title, content, published } = req.body
 
-        if (!author_id || !title || !content || !published) {
-            const error = new Error('Todos los campos son obligatorios')
+        const authorId = Number(author_id)
+
+        const errorId = validaPostID(postId)
+        const errorAuthorId = validarAuthorID(authorId)
+        const errorTitle = validarTitle(title)
+        const errorContent = validarContent(content)
+        const errorPublished = validarPublished(published)
+
+        if (errorId) {
+            const error = new Error(errorId)
             error.status = 400
             throw error
         }
 
-        const result = await createPost({author_id, title, content, published })
+        if (errorAuthorId) {
+            const error = new Error(errorAuthorId)
+            error.status = 400
+            throw error
+        }
+
+        if (errorTitle) {
+            const error = new Error(errorTitle)
+            error.status = 400
+            throw error
+        }
+
+        if (errorContent) {
+            const error = new Error(errorContent)
+            error.status = 400
+            throw error
+        }
+
+        if (errorPublished) {
+            const error = new Error(errorPublished)
+            error.status = 400
+            throw error
+        }
+
+        const result = await createPost({ author_id, title, content, published })
 
         res.status(201).json({
             success: 'ok',
@@ -88,6 +162,17 @@ export const createNewPost = async (req, res, next) => {
 export const deletePostByID = async (req, res, next) => {
     try {
         const { id } = req.params
+
+        const postId = Number(id)
+
+
+        const errorId = validaPostID(postId)
+
+        if (errorId) {
+            const error = new Error(errorId)
+            error.status = 400
+            throw error
+        }
 
         const result = await deletePost(id)
 

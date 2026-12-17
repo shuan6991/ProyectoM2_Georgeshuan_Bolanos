@@ -11,7 +11,7 @@ describe('GET /posts', () => {
 })
 
 describe('GET /posts/:id', () => {
-    test("devolver la lista de posts", async () => {
+    test("devolver posts por id", async () => {
         const response = await request(app).get("/posts/1")
 
         expect(response.statusCode).toBe(200)
