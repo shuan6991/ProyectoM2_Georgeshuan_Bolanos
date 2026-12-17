@@ -38,7 +38,7 @@ export const getAuthorByID = async (req, res, next) => {
 
 
 
-        const result = await authorID(authorId)
+        const result = await authorID(id)
 
         res.status(200).json({
             success: 'ok',

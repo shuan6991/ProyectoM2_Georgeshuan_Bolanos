@@ -3,11 +3,11 @@ import { getAllpost, getPostByID, updatePostByID, createNewPost, deletePostByID 
 
 const postRouter = Router()
 
-postRouter.get('/post', getAllpost)
-postRouter.get('/post/:id', getPostByID)
-postRouter.put('/post/:id', updatePostByID)
-postRouter.post('/post/', createNewPost)
-postRouter.delete('/post/:id', deletePostByID)
+postRouter.get('/posts', getAllpost)
+postRouter.get('/posts/:id', getPostByID)
+postRouter.put('/posts/:id', updatePostByID)
+postRouter.post('/posts/', createNewPost)
+postRouter.delete('/posts/:id', deletePostByID)
 
 
 export default postRouter

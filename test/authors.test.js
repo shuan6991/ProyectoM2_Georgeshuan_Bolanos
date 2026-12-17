@@ -11,11 +11,11 @@ describe('GET /authors', () => {
 })
 
 describe('GET /authors/:id', () => {
-    test("devolver la lista de autores", async () => {
-        const response = await request(app).get("/authors/1")
+    test("devolver autor por id", async () => {
+        const response = await request(app).get("/authors/4")
 
         expect(response.statusCode).toBe(200)
-        expect(response.body.data).toHaveProperty("id", 1)
+        expect(response.body.data).toHaveProperty("id", 4)
         expect(response.body.data).toHaveProperty("name")
         expect(response.body.data).toHaveProperty("email")
     })
@@ -62,10 +62,10 @@ describe('PUT /authors/:id', () => {
     test("actualizar un autor existente", async () => {
         const updatedAuthor = {name: "Shuan Ramirez solorzano", email: "shuan.updated@example.com", bio: 'Nacio en 1996, ingeniero en sistemas...' };
 
-        const response = await request(app).put("/authors/1").send(updatedAuthor);
+        const response = await request(app).put("/authors/4").send(updatedAuthor);
 
         expect(response.statusCode).toBe(200);
-        expect(response.body.data).toHaveProperty("id", 1);
+        expect(response.body.data).toHaveProperty("id", 4);
         expect(response.body.data).toHaveProperty("name", updatedAuthor.name);
         expect(response.body.data).toHaveProperty("email", updatedAuthor.email);
     });
@@ -86,10 +86,10 @@ describe('PUT /authors/:id', () => {
 describe('DELETE /authors/:id', () => {
     test("Eliminar un autor existente", async () => {       
 
-        const response = await request(app).delete("/authors/1")
+        const response = await request(app).delete("/authors/4")
 
         expect(response.statusCode).toBe(200);
-        expect(response.body.data).toHaveProperty("id", 1);
+        expect(response.body.data).toHaveProperty("id", 4);
         expect(response.body.data).toHaveProperty("name");
         expect(response.body.data).toHaveProperty("email");
     });
