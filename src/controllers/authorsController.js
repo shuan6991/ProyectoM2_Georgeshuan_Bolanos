@@ -38,7 +38,7 @@ export const getAuthorByID = async (req, res, next) => {
 
 
 
-        const result = await authorID(id)
+        const result = await authorID(authorId)
 
         res.status(200).json({
             success: 'ok',
@@ -55,8 +55,9 @@ export const updateAuthorByID = async (req, res, next) => {
         const { id } = req.params
         const { name, email, bio } = req.body
 
+         const authorId = Number(id)
 
-        const errorId = validarAuthorID(id)
+        const errorId = validarAuthorID(authorId)
         const errorName = validarNombre(name)
         const errorEmail = validaEmail(email)
 
@@ -79,7 +80,7 @@ export const updateAuthorByID = async (req, res, next) => {
         }
 
 
-        const result = await updateAuthor({ id, name, email, bio })
+        const result = await updateAuthor({ authorId, name, email, bio })
 
         res.status(201).json({
             success: 'ok',
@@ -127,7 +128,9 @@ export const deleteAuthorByID = async (req, res, next) => {
     try {
         const { id } = req.params
 
-        const errorId = validarAuthorID(id)
+         const authorId = Number(id)
+
+        const errorId = validarAuthorID(authorId)
 
         if (errorId) {
             const error = new Error(errorId)
@@ -135,7 +138,7 @@ export const deleteAuthorByID = async (req, res, next) => {
             throw error
         }
 
-        const result = await deleteAuthor(id)
+        const result = await deleteAuthor(authorId)
 
         res.status(200).json({
             success: 'ok',
