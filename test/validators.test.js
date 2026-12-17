@@ -1,5 +1,13 @@
 import { describe, test, expect } from "vitest";
-import { validaEmail, validarAuthorID, validarNombre, validarTitle, validarPostID } from "../src/utils/validators.js";
+import {
+    validaEmail,
+    validarAuthorID,
+    validarNombre,
+    validarTitle,
+    validarPostID,
+    validarContent,
+    validarPublished
+} from "../src/utils/validators.js";
 
 
 describe("ValidarEmail", ()=> {

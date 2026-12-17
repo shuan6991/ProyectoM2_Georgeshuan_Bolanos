@@ -3,6 +3,8 @@ import request from "supertest";
 import app from '../app.js'
 
 
+
+
 describe('GET /posts', () => {
     test("devolver la lista de posts", async () => {
         const response = await request(app).get("/posts")
@@ -12,10 +14,11 @@ describe('GET /posts', () => {
 
 describe('GET /posts/:id', () => {
     test("devolver posts por id", async () => {
-        const response = await request(app).get("/posts/1")
+        const post = await createTestPost();
+        const response = await request(app).get(`/posts/1`)
 
         expect(response.statusCode).toBe(200)
-        expect(response.body.data).toHaveProperty("id", 1)
+        expect(response.body.data).toHaveProperty("id", post.id)
         expect(response.body.data).toHaveProperty("author_id")
         expect(response.body.data).toHaveProperty("title")
         expect(response.body.data).toHaveProperty("content")
@@ -23,11 +26,12 @@ describe('GET /posts/:id', () => {
     })
 
     test('devuelve 404 de post inexistente', async () => {
-        const response = await request(app).get("/posts/999")
+        
+        const response = await request(app).get(`/posts/999`)
 
         expect(response.statusCode).toBe(404)
         expect(response.body).toHaveProperty("message")
-        expect(response.body.message).toContain("No se encontro el autor")
+        expect(response.body.message).toContain("No se encontro el post")
     })
 })
 
@@ -65,23 +69,25 @@ describe('POST /posts', () => {
 
 describe('PUT /posts/:id', () => {
     test("actualizar un post existente", async () => {
-        const updatedPost = { author_id: 1, title: "", content: "Las noches en santa marta son calientes", published: true };
+        const post = await createTestPost();
+        const updatedPost = { author_id: post.author_id, title: "Las noches en santa marta", content: "Las noches en santa marta son calientes", published: true };
 
-        const response = await request(app).put("/post/1").send(updatedPost);
+        const response = await request(app).put(`/posts/1`).send(updatedPost);
 
         expect(response.statusCode).toBe(200);
-        expect(response.body.data).toHaveProperty("id", 1);
-        expect(response.body.data).toHaveProperty("author_id", newPost.author_id);
-        expect(response.body.data).toHaveProperty("title", newPost.title);
-        expect(response.body.data).toHaveProperty("content", newPost.content);
-        expect(response.body.data).toHaveProperty("published", newPost.published);
+        expect(response.body.data).toHaveProperty("id", post.id);
+        expect(response.body.data).toHaveProperty("author_id", updatedPost.author_id);
+        expect(response.body.data).toHaveProperty("title", updatedPost.title);
+        expect(response.body.data).toHaveProperty("content", updatedPost.content);
+        expect(response.body.data).toHaveProperty("published", updatedPost.published);
     });
 
 
     test("actualizar un post no existente", async () => {
-        const updatedAuthor = { name: "Shuan Ramirez solorzano", email: "shuan.updated@example.com", bio: 'Nacio en 1996, ingeniero en sistemas...' };
+        const updatedPost = { author_id: 1, title: "Post actualizado", content: "Contenido actualizado", published: true };
+       
 
-        const response = await request(app).put("/authors/999").send(updatedAuthor);
+        const response = await request(app).put(`/posts/999`).send(updatedPost);
 
         expect(response.statusCode).toBe(404);
         expect(response.body).toHaveProperty("message")
@@ -92,18 +98,18 @@ describe('PUT /posts/:id', () => {
 
 describe('DELETE /posts/:id', () => {
     test("Eliminar un post existente", async () => {
-
-        const response = await request(app).delete("/post/1")
+        const post = await createTestPost();
+        const response = await request(app).delete(`/posts/1`)
 
         expect(response.statusCode).toBe(200);
-        expect(response.body.data).toHaveProperty("id", 1);
+        expect(response.body.data).toHaveProperty("id", post.id);
         
     });
 
 
     test("eliminar un post no existente", async () => {
-
-        const response = await request(app).delete("/post/999");
+    
+        const response = await request(app).delete(`/posts/999`);
 
         expect(response.statusCode).toBe(404);
         expect(response.body).toHaveProperty("message")

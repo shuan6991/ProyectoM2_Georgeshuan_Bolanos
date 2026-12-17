@@ -6,7 +6,13 @@ import {
     createNewPost as createPost
 } from "../services/postService.js";
 
-import { validaPostID } from "../utils/validators.js";
+import {
+    validarPostID,
+    validarAuthorID,
+    validarTitle,
+    validarContent,
+    validarPublished
+} from "../utils/validators.js";
 
 export const getAllpost = async (req, res, next) => {
     try {
@@ -28,7 +34,7 @@ export const getPostByID = async (req, res, next) => {
         const postId = Number(id)
 
 
-        const errorId = validaPostID(postId)
+        const errorId = validarPostID(postId)
 
         if (errorId) {
             const error = new Error(errorId)
@@ -56,7 +62,7 @@ export const updatePostByID = async (req, res, next) => {
         const postId = Number(id)
         const authorId = Number(author_id)
 
-        const errorId = validaPostID(postId)
+        const errorId = validarPostID(postId)
         const errorAuthorId = validarAuthorID(authorId)
         const errorTitle = validarTitle(title)
         const errorContent = validarContent(content)
@@ -94,7 +100,7 @@ export const updatePostByID = async (req, res, next) => {
 
         const result = await updatePots({ id, author_id, title, content, published })
 
-        res.status(201).json({
+        res.status(200).json({
             success: 'ok',
             data: result
         })
@@ -111,17 +117,10 @@ export const createNewPost = async (req, res, next) => {
 
         const authorId = Number(author_id)
 
-        const errorId = validaPostID(postId)
         const errorAuthorId = validarAuthorID(authorId)
         const errorTitle = validarTitle(title)
         const errorContent = validarContent(content)
         const errorPublished = validarPublished(published)
-
-        if (errorId) {
-            const error = new Error(errorId)
-            error.status = 400
-            throw error
-        }
 
         if (errorAuthorId) {
             const error = new Error(errorAuthorId)
@@ -166,7 +165,7 @@ export const deletePostByID = async (req, res, next) => {
         const postId = Number(id)
 
 
-        const errorId = validaPostID(postId)
+        const errorId = validarPostID(postId)
 
         if (errorId) {
             const error = new Error(errorId)
