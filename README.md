@@ -49,7 +49,7 @@ Antes de empezar necesitas:
 
    Cambia los valores por los datos de tu instalación de PostgreSQL. .
 
-   ![alt text](img/env.png)
+   ![env](img/env.png)
 
 6. Inicia la API en modo desarrollo:
 
@@ -80,7 +80,7 @@ https://editor.swagger.io/
 
 Copia allí el contenido de `src/docs/openapi.yaml` para visualizar la documentación. Si el archivo está vacío, primero debes agregar la especificación OpenAPI.
 
-![openapi](img/openapi.png.png)
+![openapi](img/openapi.png)
 
 ## 5. Deployment en Railway
 
@@ -91,7 +91,7 @@ Para publicar el proyecto puedes usar Railway. La idea es desplegar la API como 
 3. Agrega el servicio PostgreSQL desde Railway.
 
 
-![railway](img/railway.png.png)
+![railway](img/railway.png)
    
 
 5. Ejecuta los scripts `src/db/setup.sql` y, si necesitas los datos de ejemplo, `src/db/seed.sql` sobre la base de datos de Railway. Para hacerlo, usa la conexión privada/interna de PostgreSQL desde un entorno que tenga acceso a la red privada de Railway.
@@ -100,4 +100,4 @@ Para publicar el proyecto puedes usar Railway. La idea es desplegar la API como 
 
 [url del proyecto](https://proyectom2georgeshuanbolanos-production.up.railway.app/authors)
 
-![proyecto desplegado](img/proyectoDesplegado.png.png)
+![proyecto desplegado](img/proyectoDesplegado.png)
