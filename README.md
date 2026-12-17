@@ -49,6 +49,8 @@ Antes de empezar necesitas:
 
    Cambia los valores por los datos de tu instalación de PostgreSQL. .
 
+   ![alt text](img/env.png)
+
 6. Inicia la API en modo desarrollo:
 
    npm run dev
@@ -62,15 +64,8 @@ Las pruebas están hechas con Vitest y Supertest. Antes de ejecutarlas, configur
 
 Ejecuta todas las pruebas con:
 
-npm test -- --run
+npm run test
 
-
-Para ejecutar las pruebas en modo interactivo:
-
-npm test
-
-
-**Importante:** las pruebas de autores y publicaciones hacen consultas y modificaciones en la base de datos. Es recomendable ejecutarlas sobre una base de datos destinada a pruebas, no sobre datos importantes.
 
 ## 4. Documentación OpenAPI
 
@@ -85,6 +80,8 @@ https://editor.swagger.io/
 
 Copia allí el contenido de `src/docs/openapi.yaml` para visualizar la documentación. Si el archivo está vacío, primero debes agregar la especificación OpenAPI.
 
+![openapi](img/openapi.png.png)
+
 ## 5. Deployment en Railway
 
 Para publicar el proyecto puedes usar Railway. La idea es desplegar la API como un servicio y agregar una base de datos PostgreSQL al mismo proyecto.
@@ -92,21 +89,15 @@ Para publicar el proyecto puedes usar Railway. La idea es desplegar la API como 
 1. Sube el repositorio a GitHub.
 2. En Railway, crea un proyecto y despliega el repositorio como un servicio.
 3. Agrega el servicio PostgreSQL desde Railway.
-4. En las variables del servicio de la API, configura las variables que utiliza el código:
 
 
-   PORT=${{PORT}}
-   DB_HOST=${{Postgres.PGHOST}}
-   DB_PORT=${{Postgres.PGPORT}}
-   DB_NAME=${{Postgres.PGDATABASE}}
-   DB_USER=${{Postgres.PGUSER}}
-   DB_PASSWORD=${{Postgres.PGPASSWORD}}
-
-
-   `Postgres` debe coincidir con el nombre que tenga el servicio de base de datos en Railway. Puedes seleccionar las referencias a las variables desde el panel de Railway. El código de conexión utiliza `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD`; por eso se deben mapear las variables de PostgreSQL a esos nombres.
+![railway](img/railway.png.png)
+   
 
 5. Ejecuta los scripts `src/db/setup.sql` y, si necesitas los datos de ejemplo, `src/db/seed.sql` sobre la base de datos de Railway. Para hacerlo, usa la conexión privada/interna de PostgreSQL desde un entorno que tenga acceso a la red privada de Railway.
+
 6. Genera un dominio público para el servicio de la API desde la sección de Networking / Domains.
 
+[url del proyecto](https://proyectom2georgeshuanbolanos-production.up.railway.app/authors)
 
-
+![proyecto desplegado](img/proyectoDesplegado.png.png)
