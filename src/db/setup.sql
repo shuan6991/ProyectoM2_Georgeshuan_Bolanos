@@ -1,8 +1,4 @@
 
-CREATE DATABASE mini_blog;
-
-\c mini_blog
-
 CREATE TABLE authors (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
