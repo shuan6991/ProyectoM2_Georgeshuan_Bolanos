@@ -31,7 +31,7 @@ describe('GET /authors/:id', () => {
 
 describe('POST /authors', () => {   
     test("crear un nuevo autor", async () => {
-        const newAuthor = {name: "John Doe", email: "shuan.doe@example.com" };
+        const newAuthor = {name: "Shuan Ramirez", email: "shuan.doe@example.com" };
 
         const response = await request(app).post("/authors").send(newAuthor);
 
@@ -48,4 +48,60 @@ describe('POST /authors', () => {
         expect(response.statusCode).toBe(400);
         expect(response.body).toHaveProperty("message");
     });
+    
+    test("crear un nuevo autor con nombre invalido", async () => {
+        const newAuthor = {name: "", email: "carla.sanchez@example.com" };
+
+        const response = await request(app).post("/authors").send(newAuthor);
+        expect(response.statusCode).toBe(400);
+        expect(response.body).toHaveProperty("message");
+    });
 }); 
+
+describe('PUT /authors/:id', () => {
+    test("actualizar un autor existente", async () => {
+        const updatedAuthor = {name: "Shuan Ramirez solorzano", email: "shuan.updated@example.com", bio: 'Nacio en 1996, ingeniero en sistemas...' };
+
+        const response = await request(app).put("/authors/1").send(updatedAuthor);
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body.data).toHaveProperty("id", 1);
+        expect(response.body.data).toHaveProperty("name", updatedAuthor.name);
+        expect(response.body.data).toHaveProperty("email", updatedAuthor.email);
+    });
+
+
+       test("actualizar un autor no existente", async () => {
+        const updatedAuthor = {name: "Shuan Ramirez solorzano", email: "shuan.updated@example.com", bio: 'Nacio en 1996, ingeniero en sistemas...' };
+
+        const response = await request(app).put("/authors/999").send(updatedAuthor);
+
+        expect(response.statusCode).toBe(404);
+        expect(response.body).toHaveProperty("message")
+        expect(response.body.message).toContain("No se encontro el autor")
+  
+    });
+});
+
+describe('DELETE /authors/:id', () => {
+    test("Eliminar un autor existente", async () => {       
+
+        const response = await request(app).delete("/authors/1")
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body.data).toHaveProperty("id", 1);
+        expect(response.body.data).toHaveProperty("name");
+        expect(response.body.data).toHaveProperty("email");
+    });
+
+
+       test("eliminar un autor no existente", async () => {
+        
+        const response = await request(app).delete("/authors/999");
+
+        expect(response.statusCode).toBe(404);
+        expect(response.body).toHaveProperty("message")
+        expect(response.body.message).toContain("No se encontro el autor")
+  
+    });
+});

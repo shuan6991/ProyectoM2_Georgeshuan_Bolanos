@@ -52,12 +52,12 @@ export const getAuthorByID = async (req, res, next) => {
 
 export const updateAuthorByID = async (req, res, next) => {
     try {
-        const { id } = req.params
-        const { name, email, bio } = req.body
+        const { id } = req.params;
+        const { name, email, bio } = req.body;
+        const authorId = Number(id);
 
-         const authorId = Number(id)
 
-        const errorId = validarAuthorID(authorId)
+        const errorId = validarAuthorID(authorId);
         const errorName = validarNombre(name)
         const errorEmail = validaEmail(email)
 
@@ -80,9 +80,9 @@ export const updateAuthorByID = async (req, res, next) => {
         }
 
 
-        const result = await updateAuthor({ authorId, name, email, bio })
+       const result = await updateAuthor({id: authorId, name,  email, bio});
 
-        res.status(201).json({
+        res.status(200).json({
             success: 'ok',
             data: result
         })
@@ -128,7 +128,7 @@ export const deleteAuthorByID = async (req, res, next) => {
     try {
         const { id } = req.params
 
-         const authorId = Number(id)
+        const authorId = Number(id)
 
         const errorId = validarAuthorID(authorId)
 
