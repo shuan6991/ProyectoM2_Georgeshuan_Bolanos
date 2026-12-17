@@ -1,0 +1,120 @@
+```yaml
+openapi: 3.0.0
+
+info:
+  title: MiniBlog API
+  version: 1.0.0
+  description: API para gestionar autores y publicaciones.
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+
+  /healt:
+    get:
+      summary: Verificar conexión
+      responses:
+        '200':
+          description: API funcionando correctamente
+
+  /authors:
+    get:
+      summary: Obtener todos los autores
+      responses:
+        '200':
+          description: Lista de autores
+
+    post:
+      summary: Crear un autor
+      responses:
+        '201':
+          description: Autor creado correctamente
+
+  /authors/{id}:
+    get:
+      summary: Obtener un autor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Autor encontrado
+
+    put:
+      summary: Actualizar un autor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Autor actualizado
+
+    delete:
+      summary: Eliminar un autor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Autor eliminado
+
+  /posts:
+    get:
+      summary: Obtener todas las publicaciones
+      responses:
+        '200':
+          description: Lista de publicaciones
+
+    post:
+      summary: Crear una publicación
+      responses:
+        '201':
+          description: Publicación creada
+
+  /posts/{id}:
+    get:
+      summary: Obtener una publicación
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Publicación encontrada
+
+    put:
+      summary: Actualizar una publicación
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Publicación actualizada
+
+    delete:
+      summary: Eliminar una publicación
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Publicación eliminada
+```
